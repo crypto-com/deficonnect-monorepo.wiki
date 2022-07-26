@@ -124,18 +124,18 @@ By adding a prefix to the message makes the calculated signature recognisable as
 
 **Note** See ecRecover to verify the signature.
 
-> Parameters
+**Parameters**
 
 message, account
 
 1. `DATA`, N Bytes - message to sign.
 2. `DATA`, 20 Bytes - address.
 
-> Returns
+**Returns**
 
 `DATA`: Signature
 
-> Example
+**Example**
 
 ```javascript
 // Request
@@ -162,18 +162,18 @@ By adding a prefix to the message makes the calculated signature recognisable as
 
 **Note** the address to sign with must be unlocked.
 
-> Parameters
+**Parameters**
 
 account, message
 
 1. `DATA`, 20 Bytes - address.
 2. `DATA`, N Bytes - message to sign.
 
-> Returns
+**Returns**
 
 `DATA`: Signature
 
-> Example
+**Example**
 
 ```javascript
 // Request
@@ -203,14 +203,14 @@ By adding a prefix to the message makes the calculated signature recognisable as
 
 **Note** the address to sign with must be unlocked.
 
-### Parameters
+**Parameters**
 
 account, message
 
 1. `DATA`, 20 Bytes - address.
 2. `DATA`, N Bytes - message to sign containing type information, a domain separator, and data
 
-### Example Parameters
+**Example** Parameters
 
 ```javascript
 [
@@ -282,11 +282,11 @@ account, message
 ];
 ```
 
-### Returns
+**Returns**
 
 `DATA`: Signature
 
-### Example
+**Example**
 
 ```javascript
 // Request
@@ -310,7 +310,7 @@ account, message
 
 Creates new message call transaction or a contract creation, if the data field contains code.
 
-### Parameters
+**Parameters**
 
 1. `Object` - The transaction object
 2. `from`: `DATA`, 20 Bytes - The address the transaction is send from.
@@ -321,7 +321,7 @@ Creates new message call transaction or a contract creation, if the data field c
 7. `value`: `QUANTITY` - \(optional\) Integer of the value sent with this transaction
 8. `nonce`: `QUANTITY` - \(optional\) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
 
-### Example Parameters
+**Example** Parameters
 
 ```javascript
 [
@@ -338,13 +338,13 @@ Creates new message call transaction or a contract creation, if the data field c
 ];
 ```
 
-### Returns
+**Returns**
 
 `DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
 
 Use [eth_getTransactionReceipt](https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_gettransactionreceipt) to get the contract address, after the transaction was mined, when you created a contract.
 
-### Example
+**Example**
 
 ```javascript
 // Request
@@ -367,7 +367,7 @@ Use [eth_getTransactionReceipt](https://github.com/ethereum/wiki/wiki/JSON-RPC#e
 
 Signs a transaction that can be submitted to the network at a later time using with `eth_sendRawTransaction`
 
-### Parameters
+**Parameters**
 
 1. `Object` - The transaction object
 2. `from`: `DATA`, 20 Bytes - The address the transaction is send from.
@@ -378,7 +378,7 @@ Signs a transaction that can be submitted to the network at a later time using w
 7. `value`: `QUANTITY` - \(optional\) Integer of the value sent with this transaction
 8. `nonce`: `QUANTITY` - \(optional\) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
 
-### Example Parameters
+**Example** Parameters
 
 ```javascript
 [
@@ -395,11 +395,11 @@ Signs a transaction that can be submitted to the network at a later time using w
 ];
 ```
 
-### Returns
+**Returns**
 
 `DATA` - the signed transaction data
 
-### Example
+**Example**
 
 ```javascript
 // Request
@@ -422,17 +422,17 @@ Signs a transaction that can be submitted to the network at a later time using w
 
 Creates new message call transaction or a contract creation for signed transactions.
 
-### Parameters
+**Parameters**
 
 1. `DATA`, the signed transaction data.
 
-### Returns
+**Returns**
 
 `DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
 
 Use [eth_getTransactionReceipt](https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_gettransactionreceipt) to get the contract address, after the transaction was mined, when you created a contract.
 
-### Example
+**Example**
 
 ```javascript
 // Request
@@ -456,7 +456,7 @@ Use [eth_getTransactionReceipt](https://github.com/ethereum/wiki/wiki/JSON-RPC#e
 ##  wallet_addEthereumChain
 > This method is specified by [EIP-3085](https://eips.ethereum.org/EIPS/eip-3085).
 
-### Parameters
+**Parameters**
 
 interface AddEthereumChainParameter {
   chainId: string; // A 0x-prefixed hexadecimal string
@@ -470,7 +470,7 @@ interface AddEthereumChainParameter {
   blockExplorerUrls?: string[];
   iconUrls?: string[]; // Currently ignored.
 }
-### Returns
+**Returns**
 `null` - The method returns null if the request was successful, and an error otherwise.
 
 ### Description
@@ -490,13 +490,13 @@ Wallet does not yet support chains with native currencies that do not have 18 de
 
 > This method is specified by [EIP-3326](https://eips.ethereum.org/EIPS/eip-3326).
 
-### Parameters
+**Parameters**
 - about the chain that Wallet will switch to.
 
-### Returns
+**Returns**
 - null - The method returns null if the request was successful, and an error otherwise.
 
-### Example
+**Example**
 
 ```javascript
 // Request
