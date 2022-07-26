@@ -27,19 +27,19 @@ because Chrome Extension [MV3](https://developer.chrome.com/docs/extensions/mv3/
 # DeFiConnectProvider API
 ## Properties
 
-### deficonnectProvider.isDeficonnectProvider
+### isDeficonnectProvider
 
 This property is non-standard.
 
 true if the user has `Crypto.com | Wallet Extension` installed
 
 
-### deficonnectProvider.connected
+### connected
 
 Returns `true` if the provider is connected to the current chain, and `false` otherwise.
 
 
-### deficonnectProvider.chainType
+### chainType
 
 represents the chainType where the current wallet is located.
 currently support 'eth' | 'cosmos'.
@@ -49,7 +49,7 @@ if use select `cronos` `ethereum` `ropsten` or other evm like chain, the chainTy
 if use select `crypto.org` or `cosmos`, the chainType will be `cosmos`.
 
 
-### deficonnectProvider.chainId
+### chainId
 if `chainType == 'eth'` the chainId will be the Hex value for chainId:
 
 |Hex |Decimal|Network
@@ -68,12 +68,12 @@ if `chainType == 'cosmos'` the chainId will be the value for chainId:
 |cosmoshub-4|Cosmos Main Network
 
 
-### deficonnectProvider.networkVersion
+### networkVersion
 if `chainType == 'eth'` the chainId will be the Decimal value for chainId.
 if `chainType == 'cosmos'` the chainId will be same as chainId
 
 
-### deficonnectProvider.accounts
+### accounts
 
 current selected wallet address:
 
@@ -124,18 +124,18 @@ By adding a prefix to the message makes the calculated signature recognisable as
 
 **Note** See ecRecover to verify the signature.
 
-### Parameters
+> Parameters
 
 message, account
 
 1. `DATA`, N Bytes - message to sign.
 2. `DATA`, 20 Bytes - address.
 
-### Returns
+> Returns
 
 `DATA`: Signature
 
-### Example
+> Example
 
 ```javascript
 // Request
@@ -162,18 +162,18 @@ By adding a prefix to the message makes the calculated signature recognisable as
 
 **Note** the address to sign with must be unlocked.
 
-### Parameters
+> Parameters
 
 account, message
 
 1. `DATA`, 20 Bytes - address.
 2. `DATA`, N Bytes - message to sign.
 
-### Returns
+> Returns
 
 `DATA`: Signature
 
-### Example
+> Example
 
 ```javascript
 // Request
