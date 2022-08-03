@@ -6,6 +6,16 @@ Once Wallet Extension is installed and running, you should find that new browser
 You also can find a window.ethereum object. If you not install other Wallet Extension, this will  interact with Crypto.com | Wallet Extension. If you install other like MetaMask, window.ethereum object will interact with MetaMask.
 
 
+## Quick Start
+
+you can use our SDK to integrate our DeFiWallet(Chrome Extension & Mobile).
+you can find more detail on [deficonnect-monorepo](https://github.com/crypto-com/deficonnect-monorepo).
+
+if you use [web3-react](https://www.npmjs.com/package/web3-react), you only need integrate [@deficonnect/web3-connector](https://github.com/crypto-com/deficonnect-monorepo/blob/develop/packages/web3-connector), this package implement the `AbstractConnector` from `web3-react`.
+
+if not. you can import [@deficonnect/provider](https://github.com/crypto-com/deficonnect-monorepo/blob/develop/packages/provider). This package is used to help dapps connect to crypto.com wallet extension. Automatically detect the running environment, and proxy the method call to the provider.
+
+
 ## Basic Considerations
 
 ### Web3 Browser Detection
@@ -595,3 +605,4 @@ response demo for the cosmos_sendTransaction request:
 }
 ```
 
+> you can use this package to easier support cosmos chain [@deficonnect/cosmos-signer](https://github.com/crypto-com/deficonnect-monorepo/tree/develop/packages/cosmos-signer)
