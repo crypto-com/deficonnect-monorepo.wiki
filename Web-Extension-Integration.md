@@ -9,7 +9,7 @@ You also can find a window.ethereum object. If you not install other Wallet Exte
 ## Quick Start
 
 you can use our SDK to integrate our DeFiWallet(Chrome Extension & Mobile).
-you can find more detail on [deficonnect-monorepo](https://github.com/crypto-com/deficonnect-monorepo).
+more detail: [deficonnect-monorepo](https://github.com/crypto-com/deficonnect-monorepo).
 
 if you use [web3-react](https://www.npmjs.com/package/web3-react), you only need integrate [@deficonnect/web3-connector](https://github.com/crypto-com/deficonnect-monorepo/blob/develop/packages/web3-connector), this package implement the `AbstractConnector` from `web3-react`.
 
