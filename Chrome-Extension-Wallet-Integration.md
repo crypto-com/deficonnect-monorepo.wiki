@@ -1,10 +1,3 @@
-# Getting Started
-
-Once Wallet Extension is installed and running, you should find that new browser tabs have a `window.deficonnectProvider` object available in the developer console. This is how your website will interact with Wallet Extension.
-
-> Remark：
-You also can find a window.ethereum object. If you not install other Wallet Extension, this will  interact with Crypto.com | Wallet Extension. If you install other like MetaMask, window.ethereum object will interact with MetaMask.
-
 
 ## Quick Start
 
@@ -17,6 +10,12 @@ if not. you can import [@deficonnect/provider](https://github.com/crypto-com/def
 
 
 ## Basic Considerations
+
+
+Once Wallet Extension is installed and running, you should find that new browser tabs have a `window.deficonnectProvider` object available in the developer console. This is how your website will interact with Wallet Extension.
+
+> Remark：
+You also can find a window.ethereum object. If you not install other Wallet Extension, this will  interact with Crypto.com | Wallet Extension. If you install other like MetaMask, window.ethereum object will interact with MetaMask.
 
 ### Web3 Browser Detection
 
