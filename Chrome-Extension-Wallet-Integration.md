@@ -1,5 +1,5 @@
 
-## Quick Start
+# Quick Start
 
 you can use our SDK to integrate our DeFiWallet(Chrome Extension & Mobile).
 more detail: [deficonnect-monorepo](https://github.com/crypto-com/deficonnect-monorepo).
@@ -9,7 +9,7 @@ if you use [web3-react](https://www.npmjs.com/package/web3-react), you only need
 if not. you can import [@deficonnect/provider](https://github.com/crypto-com/deficonnect-monorepo/blob/develop/packages/provider). This package is used to help dapps connect to crypto.com wallet extension. Automatically detect the running environment, and proxy the method call to the provider.
 
 
-## Basic Considerations
+# Basic Considerations
 
 
 Once Wallet Extension is installed and running, you should find that new browser tabs have a `window.deficonnectProvider` object available in the developer console. This is how your website will interact with Wallet Extension.
