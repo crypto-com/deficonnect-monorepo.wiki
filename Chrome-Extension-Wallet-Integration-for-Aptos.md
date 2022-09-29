@@ -17,7 +17,7 @@ The rest of the documentation describes in detail the following steps for your d
 
 # Connecting to Crypto.com | Wallet Extension
 
-To use Crypto.com | Wallet Extension with your dApp, your user must first install Crypto.com | Wallet Extension on their Chrome browser. Petra Wallet injects an `aptos` object inside the `deficonnect` object of [window](https://developer.mozilla.org/en-US/docs/Web/API/Window) on any web app the user visits.
+To use Crypto.com | Wallet Extension with your dApp, your user must first install Crypto.com | Wallet Extension on their Chrome browser. Crypto.com | Wallet Extension Wallet injects an `aptos` object inside the `deficonnect` object of [window](https://developer.mozilla.org/en-US/docs/Web/API/Window) on any web app the user visits.
 
 To check if the user has installed Crypto.com | Wallet Extension, perform the below check:
 ```javascript
