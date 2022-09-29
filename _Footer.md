@@ -1,0 +1,1 @@
+© 2022 [Crypto.com](https://crypto.com/). All Rights Reserved.
