@@ -23,3 +23,34 @@ To check if the user has installed Crypto.com | Wallet Extension, perform the be
 ```javascript
 const isInstalled = window.deficonnect.aptos
 ```
+If Crypto.com | Wallet Extension is not installed, you can prompt the user to first install Crypto.com | Wallet Extension and provide the below installation instructions. For example, see below:
+```javascript
+const getWallet = () => {
+    if (window.deficonnect && window.deficonnect.aptos) {
+        return window.deficonnect.aptos;
+    } else {
+        window.open('https://crypto.com/defi-wallet#wallet_extension', `_blank`);
+    }
+}
+```
+## Installing Crypto.com | Wallet Extension
+To install Crypto.com | Wallet Extension on your Chrome browser, you can download it from the [chrome store](https://chrome.google.com/webstore/detail/cryptocom-wallet-extensio/hifafgmccdpekplomjjkcfgodnhcellj).
+## Connecting to Crypto.com | Wallet Extension
+After confirming that the web app has the `deficonnect.aptos` object, we can connect to Wallet by calling `deficonnect.aptos.connect()`.
+
+When you call `deficonnect.aptos.connect()`, it prompts the user to allow your web app to make additional calls to the Wallet, and obtains from the user basic information like the address and public key. It also exposes a convenience isConnected.
+
+See the example code below:
+```javascript
+await window.deficonnect.aptos.connect(); // { address: string, publicKey: string }
+
+await window.deficonnect.aptos.isConnected(); // true
+```
+**NOTE**: After a web application connects to the wallet for the first time, it becomes whitelisted session. Once whitelisted, it's possible for the application to automatically connect to the wallet on subsequent visits or page refreshes.
+
+## Disconnecting Crypto.com | Wallet Extension
+When you want the web app to forget about the connection status with the Wallet, you can do this by calling `window.deficonnect.aptos.disconnect()` in your web app. See below:
+```javascript
+await window.deficonnect.aptos.disconnect()
+```
+**NOTE**: After disconnecting, the web app must reconnect to the Wallet if user want to make requests again.
