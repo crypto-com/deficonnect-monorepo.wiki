@@ -1,6 +1,6 @@
 # Introduction
 
-Crypto.com | Wallet Extension now support the [Aptos blockchain](https://aptos.dev/). Crypto.com | Wallet Extension is a free web application. Using Crypto.com | Wallet Extension, a user can store and transfer assets, create and view NFTs, and interact with the decentralized applications (dApps), all on the Aptos blockchain.
+Crypto.com | Wallet Extension now support the [Aptos blockchain](https://aptos.dev/). Crypto.com | Wallet Extension is a free web application. Using Crypto.com | Wallet Extension, a user can store and transfer assets, and interact with the decentralized applications (dApps), all on the Aptos blockchain.
 
 This developer documentation describes how to integrate Wallet into your dApp and enable your user to connect their Wallet to the Aptos blockchain.
 
