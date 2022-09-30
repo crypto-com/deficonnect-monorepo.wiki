@@ -15,6 +15,8 @@ The rest of the documentation describes in detail the following steps for your d
 * Handling event updates from the wallet.
 * Error messages.
 
+***
+
 # Connecting to Crypto.com | Wallet Extension
 
 To use Crypto.com | Wallet Extension with your dApp, your user must first install Crypto.com | Wallet Extension on their Chrome browser. Crypto.com | Wallet Extension injects an `aptos` object inside the `deficonnect` object of [window](https://developer.mozilla.org/en-US/docs/Web/API/Window) on any web app the user visits.
@@ -54,3 +56,194 @@ When you want the web app to forget about the connection status with the Wallet,
 await window.deficonnect.aptos.disconnect()
 ```
 **NOTE**: After disconnecting, the web app must reconnect to the Wallet if user want to make requests again.
+
+***
+
+# Sending a Transaction
+After the web app is connected to the Wallet, the web app can prompt the user to sign and send transactions to the Aptos blockchain.
+
+Crypto.com | Wallet Extension API handles the transactions in the following two ways:
+
+1. Sign a transaction and submit it to the Aptos blockchain. Return a pending transaction to the web app.
+2. Sign a transaction but do not submit the transaction to the Aptos blockchain. Return the signed transaction to the web app, for the web app to submit the transaction.
+
+See the below examples for both the options.
+> For more on Aptos transactions, see the 
+[Aptos Typescript SDK](https://aptos-labs.github.io/ts-sdk-doc/)
+ and 
+[Transactions guide from Aptos](https://aptos.dev/guides/creating-a-signed-transaction)
+.
+## Sign and submit
+The below code example shows how to use the `signAndSubmitTransaction()` API to sign the transaction and send it to the Aptos blockchain.
+```typescript
+interface IResponse {
+  hash: string
+  sender?: string
+  sequence_number?: string
+  max_gas_amount?: string
+  gas_unit_price?: string
+  expiration_timestamp_secs?: string
+  payload?: TransactionPayload
+  signature?: AccountSignature
+}
+
+const wallet = window.deficonnect.aptos.connect(); // see "Connecting"
+
+// Example Transaction, following an [EntryFunctionPayload](https://github.com/aptos-labs/aptos-core/blob/main/ecosystem/typescript/sdk/src/generated/models/EntryFunctionPayload.ts#L8-L21)
+const transaction = {
+    arguments: [wallet.address, '717'],
+    function: '0x1::coin::transfer',
+    type: 'entry_function_payload',
+    type_arguments: ['0x1::aptos_coin::TestCoin'],
+};
+
+
+try {
+    const pendingTransaction: IResponse = await window.deficonnect.aptos.signAndSubmitTransaction(transaction);
+
+    // In most cases a dApp will want to wait for the transaction, in these cases you can use the typescript sdk
+    const client = new AptosClient('https://testnet.aptoslabs.com');
+    client.waitForTransaction(pendingTransaction.hash);
+} catch (error) {
+    // see "Errors"
+}
+```
+## Sign only
+The below code example shows how to use the `signTransaction()` API to only sign the transaction, without submitting it to the Aptos blockchain.
+```javascript
+const wallet = window.deficonnect.aptos.connect(); // see "Connecting"
+
+// Example Transaction
+const transaction = {
+    arguments: [wallet.address, '717'],
+    function: '0x1::coin::transfer',
+    type: 'entry_function_payload',
+    type_arguments: ['0x1::aptos_coin::TestCoin'],
+};
+
+try {
+    const signTransaction = await window.deficonnect.aptos.signTransaction(transaction)
+} catch (error) {
+    // see "Errors"
+}
+```
+
+***
+# Signing Messages
+A web app can also request the user to sign a message, by using API `window.deficonnect.aptos.signMessage(payload: SignMessagePayload)`.
+
+Web apps can write their own message, then send it to the Wallet. The user will be prompted to sign that message, and then the signed message will be returned to the web app.
+The following is provided for additional security.
+- `signMessage(payload: SignMessagePayload)` prompts the user with the `payload.message` to be signed
+    - returns `Promise<SignMessageResponse>`
+
+Types:
+```typescript
+export interface SignMessagePayload {
+  address?: boolean; // Should we include the address of the account in the message
+  application?: boolean; // Should we include the domain of the dapp
+  chainId?: boolean; // Should we include the current chain id the wallet is connected to
+  message: string; // The message to be signed and displayed to the user
+  nonce: string; // A nonce the dapp should generate
+}
+
+export interface SignMessageResponse {
+  address: string;
+  application: string;
+  chainId: number;
+  fullMessage: string; // The message that was generated to sign
+  message: string; // The message passed in by the user
+  nonce: string,
+  prefix: string, // Should always be APTOS
+  signature: string; // The signed full message
+}
+```
+## Verifying a signature
+```typescript
+import nacl from 'tweetnacl';
+
+const message = "hello";
+const nonce = "random_string"
+
+try {
+  const response = await window.deficonnect.aptos.signMessage({
+    message,
+    nonce,
+  });
+  const { publicKey } = await window.deficonnect.aptos.account();
+  // Remove the 0x prefix
+  const key = publicKey!.slice(2, 66);
+  const verified = nacl.sign.detached.verify(Buffer.from(response.fullMessage), 
+                                             Buffer.from(response.signature, 'hex'), 
+                                             Buffer.from(key, 'hex'));
+  console.log(verified);
+} catch (error) {
+  console.error(error);
+}
+```
+
+***
+# Event Listening
+## `onNetworkChange()` and `network()`
+A dApp may want to make sure that a user is on the right network. In this case you will need to check what network the wallet is using.
+
+Default networks provided by the wallet:
+```javascript
+// default networks in the wallet
+enum Network {
+  Testnet = 'Testnet',
+  Mainnet = 'Mainnet',
+  Devnet = 'Devnet'
+}
+
+// Current network
+let network = await window.deficonncet.aptos.network();
+
+// event listener for network changing
+window.deficonncet.aptos.onNetworkChange((newNetwork) => {
+  network = newNetwork;
+});
+```
+## `onAccountChange()`
+In the Wallet a user may change accounts while interacting with your app. To check for these events you can listen for them with `onAccountChange`
+```javascript
+// get current account
+let currentAccount = await window.aptos.account();
+
+// event listener for disconnecting
+window.deficonnect.aptos.onAccountChange((newAccount) => {
+  // If the new account has already connected to your app then the newAccount will be returned
+  if (newAccount) {
+    currentAccount = newAccount;
+  } else {
+    // Otherwise you will need to ask to connect to the new account
+    currentAccount = window.deficonnect.aptos.connect();
+  }
+});
+```
+## `onDisconnect()`
+A user may choose to disconnect from your dApp. In that case you will want to update your state.
+```js
+// get current connection status
+let connectionStatus = await window.deficonnect.aptos.isConnected();
+
+// event listener for disconnecting
+window.deficonnect.aptos.onDisconnect(() => {
+  connectionStatus = false;
+});
+```
+# Errors
+When making requests to Petra Wallet API, you may receive an error. The following is a partial list of the possible errors and their corresponding codes:
+
+## Code 4000
+- Code: 4000
+- Name: No Accounts
+- Message: No accounts found.
+## Code 4001
+- Code: 4001
+- Name: User rejection
+- Message: The user rejected the request.
+## Code 4100
+- Code: 4100
+- Name: Unauthorized
+- Message: The requested method and/or account has not been authorized by the user.
