@@ -50,6 +50,32 @@ await window.deficonnect.aptos.isConnected(); // true
 ```
 **NOTE**: After a web application connects to the wallet for the first time, it becomes whitelisted session. Once whitelisted, it's possible for the application to automatically connect to the wallet on subsequent visits or page refreshes.
 
+## Switch network
+Crypto.com | Wallet Extension also support switch network, you can pass `networkConfig` parameter into `connect()`, and it will trigger network switch confirm popup.
+
+See the example code below:
+```typescript
+interface AptosNetworkConfig {
+  name: string
+  chainType: 'aptos'
+  chainId: string
+  rpcUrl: string
+  symbol: string
+  explorer?: string
+}
+
+const networkConfig: AptosNetworkConfig = {
+  chainId: '2',
+  chainType: 'aptos',
+  name: 'Testnet',
+  rpcUrl: 'https://fullnode.testnet.aptoslabs.com/v1',
+  symbol: 'APT',
+}
+
+await window.deficonnect.aptos.connect(networkConfig); // { address: string, publicKey: string }
+
+```
+
 ## Disconnecting Crypto.com | Wallet Extension
 When you want the web app to forget about the connection status with the Wallet, you can do this by calling `window.deficonnect.aptos.disconnect()` in your web app. See below:
 ```javascript
