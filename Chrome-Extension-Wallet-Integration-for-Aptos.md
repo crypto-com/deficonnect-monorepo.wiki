@@ -51,7 +51,7 @@ await window.deficonnect.aptos.isConnected(); // true
 **NOTE**: After a web application connects to the wallet for the first time, it becomes whitelisted session. Once whitelisted, it's possible for the application to automatically connect to the wallet on subsequent visits or page refreshes.
 
 ## Switch network
-Crypto.com | Wallet Extension also support switch network, you can pass `networkConfig` parameter into `connect()`, and it will trigger network switch confirm popup.
+Crypto.com | Wallet Extension also support switch network, you can pass `networkConfig` parameter into `connect()`, and it will trigger network switch confirmation popup.
 
 See the example code below:
 ```typescript
