@@ -223,10 +223,10 @@ enum Network {
 }
 
 // Current network
-let network = await window.deficonncet.aptos.network();
+let network = await window.deficonnect.aptos.network();
 
 // event listener for network changing
-window.deficonncet.aptos.onNetworkChange((newNetwork) => {
+window.deficonnect.aptos.onNetworkChange((newNetwork) => {
   network = newNetwork;
 });
 ```
