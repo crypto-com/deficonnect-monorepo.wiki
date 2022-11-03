@@ -17,6 +17,85 @@ The rest of the documentation describes in detail the following steps for your d
 
 ***
 
+# Interface of `window.deficonnect.aptos`
+
+```ts
+import type { Types } from 'aptos'
+
+enum Network {
+  Testnet = 'Testnet',
+  Mainnet = 'Mainnet',
+  Devnet = 'Devnet',
+  'Aptos Testnet' = 'Testnet',
+  Aptos = 'Mainnet',
+  'Aptos Devnet' = 'Devnet',
+}
+
+type Networks = keyof typeof Network
+
+interface NetworkConfig {
+  name: string
+  chainType: 'aptos'
+  chainId: string
+  rpcUrl: string
+  symbol: string
+  explorer?: string
+}
+
+interface IAccount {
+  publicKey: MaybeHexString | undefined
+  address: MaybeHexString | undefined
+  method?: string
+  status: number
+}
+
+interface IOptions {
+  sender?: MaybeHexString
+  sequence_number?: any
+  max_gas_amount?: string,
+  gas_unit_price?: string,
+  gas_currency_code?: string,
+  expiration_timestamp_secs?: string,
+}
+
+interface SignMessagePayload {
+  address?: boolean // Should we include the address of the account in the message
+  application?: boolean // Should we include the domain of the dapp
+  chainId?: boolean // Should we include the current chain id the wallet is connected to
+  message: string // The message to be signed and displayed to the user
+  nonce: string // A nonce the dapp should generate
+}
+
+interface SignMessageResponse {
+  address: string
+  application: string
+  chainId: number
+  fullMessage: string // The message that was generated to sign
+  message: string // The message passed in by the user
+  nonce: string
+  prefix: string // Should always be APTOS
+  signature: string // The signed full message
+}
+
+interface IDeficonnectAptos {
+  connect: (network?: NetworkConfig) => Promise<IAccount>;
+  account: () => Promise<IAccount>;
+  isConnected: () => Promise<boolean>;
+  signAndSubmitTransaction(
+    transaction: Types.TransactionPayload,
+    options?: IOptions
+  ): Promise<Types.Transaction>;
+  signTransaction(transaction: Types.TransactionPayload, options?: IOptions): Promise<Uint8Array>;
+  signMessage(message: SignMessagePayload): Promise<SignMessageResponse>;
+  disconnect(): Promise<void>;
+  network(): Promise<Networks>;
+  onAccountChange: (listener: (newAddress: IAccount) => void) => void;
+  onNetworkChange: (listener: (network: { networkName: Networks }) => void) => void;
+}
+```
+
+***
+
 # Connecting to Crypto.com | Wallet Extension
 
 To use Crypto.com | Wallet Extension with your dApp, your user must first install Crypto.com | Wallet Extension on their Chrome browser. Crypto.com | Wallet Extension injects an `aptos` object inside the `deficonnect` object of [window](https://developer.mozilla.org/en-US/docs/Web/API/Window) on any web app the user visits.
@@ -227,7 +306,7 @@ let network = await window.deficonnect.aptos.network();
 
 // event listener for network changing
 window.deficonnect.aptos.onNetworkChange((newNetwork) => {
-  network = newNetwork;
+  network = newNetwork.networkName;
 });
 ```
 ## `onAccountChange()`
